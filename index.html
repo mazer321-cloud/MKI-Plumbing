@@ -219,12 +219,13 @@
     }
 
     .hero-card {
-      background: #14213d;
+      background: linear-gradient(160deg, #10203d 0%, #14213d 55%, #0066ff 135%);
       color: #ffffff;
-      border-radius: 30px;
-      padding: 34px;
+      border-radius: 32px;
+      padding: 32px;
       box-shadow: 0 24px 60px rgba(20, 33, 61, 0.22);
       position: relative;
+      overflow: hidden;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
@@ -236,31 +237,123 @@
     .hero-card::before {
       content: "";
       position: absolute;
-      inset: -18px -18px auto auto;
-      width: 140px;
-      height: 140px;
-      border-radius: 40px;
+      inset: -55px -55px auto auto;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
       background: #00b4d8;
-      opacity: 0.18;
-      transform: rotate(12deg);
+      opacity: 0.2;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      left: -60px;
+      bottom: -80px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .hero-card h2 {
-      font-size: 1.7rem;
+      font-size: 2rem;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-intro {
+      color: #d9ecff;
+      margin-bottom: 22px;
+      max-width: none;
+      font-size: 0.98rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
       margin-bottom: 18px;
       position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-actions .btn {
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .hero-card-actions .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .availability-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .availability-pill strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .availability-pill span {
+      color: #9fdcff;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.14);
+      flex: 0 0 auto;
     }
 
     .contact-list {
       list-style: none;
       display: grid;
-      gap: 16px;
+      gap: 12px;
       position: relative;
+      z-index: 1;
     }
 
     .contact-list li {
       background: rgba(255, 255, 255, 0.09);
-      padding: 16px;
+      padding: 14px 15px;
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
@@ -461,8 +554,167 @@
     }
 
     @media (max-width: 620px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      header {
+        position: sticky;
+      }
+
+      .nav {
+        min-height: 68px;
+        gap: 10px;
+      }
+
+      .logo {
+        gap: 9px;
+        font-size: 1rem;
+        letter-spacing: 0;
+        min-width: 0;
+      }
+
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        flex: 0 0 38px;
+      }
+
+      .logo span:last-child {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 155px;
+      }
+
+      .nav > .btn {
+        width: auto;
+        padding: 10px 13px;
+        font-size: 0.88rem;
+        flex: 0 0 auto;
+      }
+
+      .services-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .hero {
+        padding: 42px 0 52px;
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+
+      .badge {
+        font-size: 0.86rem;
+        padding: 8px 11px;
+        align-items: flex-start;
+      }
+
+      h1 {
+        font-size: clamp(2.15rem, 12vw, 3rem);
+        letter-spacing: -1.2px;
+        line-height: 1.05;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 24px;
+      }
+
+      .hero-actions {
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .trust-row {
+        gap: 10px;
+        font-size: 0.92rem;
+      }
+
+      .trust-row span {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e6eef8;
+        border-radius: 999px;
+        padding: 9px 12px;
+      }
+
+      .hero-card,
+      .about-panel,
+      .about-text,
+      .service-card,
+      .review-card,
+      .info-card,
+      .cta-strip {
+        border-radius: 20px;
+        padding: 22px;
+      }
+
+      .hero-card h2,
+      .section-heading h2 {
+        font-size: 1.85rem;
+      }
+
+      .hero-card-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .availability-pill {
+        align-items: center;
+      }
+
+      .about-panel {
+        min-height: auto;
+      }
+
+      .about-panel h2 {
+        font-size: 1.9rem;
+      }
+
+      .contact-list li:hover,
+      .service-card:hover,
+      .review-card:hover,
+      .info-card:hover,
+      .cta-strip:hover,
+      .hero-card:hover {
+        transform: none;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+      }
+
       .review-card {
         min-width: 100%;
+      }
+
+      .carousel-controls {
+        margin-top: 16px;
+      }
+
+      .carousel-btn {
+        width: 46px;
+        height: 42px;
+        padding: 0;
+      }
+
+      td {
+        font-size: 0.94rem;
+      }
+
+      .cta-strip {
+        text-align: center;
       }
     }
 
@@ -702,7 +954,6 @@
               <span>Email</span>
               <a href="mailto:mkiplumbing@outlook.com">mkiplumbing@outlook.com</a>
             </li>
-            
             <li>
               <span>Opening hours</span>
               Mon to Fri: 8am–6pm<br />Saturday: 9am–4pm<br />Sunday: Closed
