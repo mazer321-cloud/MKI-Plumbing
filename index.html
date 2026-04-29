@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MKI Plumbing Ltd offers plumbing, heating, boiler servicing, gas safety certificates and bathroom fitting services in Slough, England." />
+  <title>MKI Plumbing Ltd | Plumber in Slough</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #14213d;
+      background: #f5f8fb;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #0066ff;
+      color: #ffffff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0066ff, #00b4d8);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 900;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .logo:hover .logo-mark {
+      transform: rotate(-6deg) scale(1.06);
+      box-shadow: 0 10px 22px rgba(0, 102, 255, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #0066ff;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #0066ff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+    }
+
+    .btn:hover::before {
+      transform: translateX(120%);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(0, 102, 255, 0.22);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary {
+      background: #0066ff;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #0066ff;
+      border: 2px solid #dce9ff;
+    }
+
+    .hero {
+      padding: 86px 0 70px;
+      background: radial-gradient(circle at top left, #dbeafe 0, transparent 32%), linear-gradient(135deg, #eef6ff 0%, #ffffff 60%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eaf4ff;
+      color: #0052cc;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 1.03;
+      margin-bottom: 22px;
+      letter-spacing: -1.8px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #4a5568;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .hero-card {
+      background: #14213d;
+      color: #ffffff;
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(20, 33, 61, 0.22);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 70px rgba(20, 33, 61, 0.28);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -18px -18px auto auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 40px;
+      background: #00b4d8;
+      opacity: 0.18;
+      transform: rotate(12deg);
+    }
+
+    .hero-card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      position: relative;
+    }
+
+    .contact-list li {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .contact-list li:hover {
+      transform: translateX(6px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .contact-list span {
+      display: block;
+      color: #9fdcff;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: #5f6c7b;
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card,
+    .review-card,
+    .info-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e8eef6;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .service-card:hover,
+    .review-card:hover,
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
+      border-color: #cfe3ff;
+    }
+
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #eaf4ff;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      transition: transform 0.28s ease, background 0.28s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: rotate(-6deg) scale(1.08);
+      background: #d8ecff;
+    }
+
+    .service-card h3,
+    .info-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .service-card p,
+    .review-card p,
+    .info-card p {
+      color: #5f6c7b;
+    }
+
+    .about {
+      background: #ffffff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .about-panel {
+      background: linear-gradient(135deg, #0066ff, #00b4d8);
+      color: #ffffff;
+      border-radius: 30px;
+      padding: 38px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-panel::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      right: -70px;
+      bottom: -90px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: transform 0.45s ease;
+    }
+
+    .about-panel:hover::after {
+      transform: scale(1.2) translate(-10px, -10px);
+    }
+
+    .about-panel h2 {
+      font-size: 2.4rem;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .about-text {
+      background: #f8fbff;
+      border-radius: 30px;
+      padding: 34px;
+      border: 1px solid #e6eef8;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+      color: #4a5568;
+    }
+
+    .reviews-carousel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews-track {
+      display: flex;
+      gap: 22px;
+      transition: transform 0.4s ease;
+    }
+
+    .review-card {
+      min-width: calc(33.333% - 15px);
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .carousel-btn {
+      background: #0066ff;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .carousel-btn:hover {
+      transform: translateY(-3px) scale(1.08);
+      background: #0052cc;
+      box-shadow: 0 10px 20px rgba(0, 102, 255, 0.22);
+    }
+
+    @media (max-width: 900px) {
+      .review-card {
+        min-width: calc(50% - 15px);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .review-card {
+        min-width: 100%;
+      }
+    }
+
+    .review-card.featured {
+      grid-column: span 2;
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .reviewer {
+      margin-top: 16px;
+      font-weight: 800;
+      color: #14213d;
+    }
+
+    .contact-section {
+      background: #14213d;
+      color: #ffffff;
+    }
+
+    .contact-section .section-heading p {
+      color: #c7d2e1;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .info-card.dark {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .info-card.dark p,
+    .info-card.dark td {
+      color: #dbe7f5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    td {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    td:last-child {
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .cta-strip {
+      margin-top: 34px;
+      background: #ffffff;
+      color: #14213d;
+      border-radius: 28px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-strip:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    footer {
+      background: #0b1324;
+      color: #cbd5e1;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero h1,
+    .hero p,
+    .hero-actions,
+    .trust-row,
+    .hero-card {
+      animation: fadeUp 0.75s ease both;
+    }
+
+    .hero p { animation-delay: 0.1s; }
+    .hero-actions { animation-delay: 0.2s; }
+    .trust-row { animation-delay: 0.3s; }
+    .hero-card { animation-delay: 0.22s; }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .services-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .hero-card,
+      .about-panel,
+      .about-text,
+      .service-card,
+      .review-card,
+      .info-card,
+      .cta-strip {
+        border-radius: 20px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="MKI Plumbing Ltd home">
+        <span class="logo-mark">MKI</span>
+        <span>MKI Plumbing Ltd</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="tel:07769993952">Call Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">⭐ 5.0 Google rating from 34 reviews</div>
+          <h1>Reliable plumbing, heating and gas services in Slough.</h1>
+          <p>
+            MKI Plumbing Ltd provides professional plumbing, boiler, heating and gas appliance services with a hard-working, multi-skilled approach and a focus on excellent customer care.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:07769993952">Call 07769 993952</a>
+            <a class="btn btn-secondary" href="mailto:mkiplumbing@outlook.com">Request a Quote</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Qualified plumbers</span>
+            <span>✓ Gas appliance work</span>
+            <span>✓ High standard finish</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Business contact details">
+          <h2>Need a plumber?</h2>
+          <ul class="contact-list">
+            <li>
+              <span>Phone</span>
+              <a href="tel:07769993952">07769 993952</a>
+            </li>
+            <li>
+              <span>Email</span>
+              <a href="mailto:mkiplumbing@outlook.com">mkiplumbing@outlook.com</a>
+            </li>
+            
+            <li>
+              <span>Opening hours</span>
+              Mon to Fri: 8am–6pm<br />Saturday: 9am–4pm<br />Sunday: Closed
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container reveal">
+        <div class="section-heading">
+          <h2>Plumbing and heating services</h2>
+          <p>From small repairs to boiler servicing and bathroom fitting, MKI Plumbing Ltd helps keep homes running smoothly.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🚿</div>
+            <h3>General Plumbing</h3>
+            <p>Repairs and maintenance for sanitation systems, leaks, pipes, taps and everyday plumbing issues.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🔥</div>
+            <h3>Boilers & Heating</h3>
+            <p>Installation, repair and maintenance for boiler and heating systems, including heating system power flushing.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✅</div>
+            <h3>Gas Safety Certificates</h3>
+            <p>Landlord and gas safety certificate services, plus gas appliance checks for domestic properties.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>Gas Appliances</h3>
+            <p>Fitting and servicing domestic gas appliances, including cookers, hobs and related gas work.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🔎</div>
+            <h3>Gas Leak Detection</h3>
+            <p>Efficient troubleshooting and problem-solving for suspected gas leaks and urgent heating issues.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🛁</div>
+            <h3>Bathrooms & Taps</h3>
+            <p>Bathroom fitting and tap replacement, including kitchen taps, garden taps, bath taps and sink taps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-grid reveal">
+        <div class="about-panel">
+          <h2>Hard-working. Skilled. Ready to go the extra mile.</h2>
+          <p>MKI Plumbing Ltd is built on reliable workmanship, practical problem-solving and customer-focused service.</p>
+        </div>
+        <div class="about-text">
+          <p>
+            We are keen, hard-working, multi-skilled and ambitious qualified plumbers with experience in installing, repairing and servicing gas appliances, plus working across a variety of plumbing and heating systems.
+          </p>
+          <p>
+            Our goal is simple: deliver a high standard of work, exceed customer expectations and solve plumbing issues efficiently and effectively.
+          </p>
+          <p>
+            Whether you need boiler maintenance, a gas safety certificate, gas appliance fitting, heating system power flushing, leak detection, tap replacement or bathroom fitting, MKI Plumbing Ltd is ready to help.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container reveal">
+        <div class="section-heading">
+          <h2>What customers say</h2>
+          <p>A 5.0 Google rating from 34 reviews reflects the care, punctuality and quality customers appreciate.</p>
+        </div>
+
+        <div class="reviews-carousel">
+          <div class="reviews-track" id="reviewsTrack">
+            <!-- reviews stay same, just wrapped -->
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Had an emergency at home and was highly recommended to use MKI Plumbing. It was the best decision. Very professional and quick to respond.”</p><div class="reviewer">Mohammad</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Kash did an excellent job. Boiler issue fixed same day.”</p><div class="reviewer">Umar Sajjad</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Very reliable and professional. Really satisfied with service.”</p><div class="reviewer">John jani</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Extremely professional. Boiler issue resolved immediately.”</p><div class="reviewer">HIS Productions</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Turned up on time and fixed leak professionally.”</p><div class="reviewer">Fin Matthews</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Honest, hardworking and reliable. Same day service.”</p><div class="reviewer">Zarah</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Excellent customer care and very thorough work.”</p><div class="reviewer">Toys Bazaar</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Fast service, even on a Saturday. Highly recommend.”</p><div class="reviewer">simran wadhawan</div></article>
+            <article class="review-card"><div class="stars">★★★★★</div><p>“Professional and efficient plumbing fix.”</p><div class="reviewer">Abdul Ali</div></article>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" onclick="moveSlide(-1)">←</button>
+            <button class="carousel-btn" onclick="moveSlide(1)">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container reveal">
+        <div class="section-heading">
+          <h2>Contact MKI Plumbing Ltd</h2>
+          <p>Call today for plumbing, heating, boiler and gas service enquiries in Slough and surrounding areas.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card dark">
+            <h3>Business details</h3>
+            <p><strong>Phone:</strong> <a href="tel:07769993952">07769 993952</a></p>
+            <p><strong>Email:</strong> <a href="mailto:mkiplumbing@outlook.com">mkiplumbing@outlook.com</a></p>
+            <p><strong>Area:</strong> Slough, England</p>
+            <br />
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;">
+            <a class="btn btn-primary" href="mailto:mkiplumbing@outlook.com">Email Us</a>
+            <a class="btn btn-secondary" href="tel:07769993952">Call Us</a>
+          </div>
+          </div>
+
+          <div class="info-card dark">
+            <h3>Opening hours</h3>
+            <table aria-label="Opening hours">
+              <tr><td>Monday</td><td>8am–6pm</td></tr>
+              <tr><td>Tuesday</td><td>8am–6pm</td></tr>
+              <tr><td>Wednesday</td><td>8am–6pm</td></tr>
+              <tr><td>Thursday</td><td>8am–6pm</td></tr>
+              <tr><td>Friday</td><td>8am–6pm</td></tr>
+              <tr><td>Saturday</td><td>9am–4pm</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="cta-strip">
+          <div>
+            <h3>Need help with a plumbing or heating issue?</h3>
+            <p>Speak directly with MKI Plumbing Ltd and arrange a service.</p>
+          </div>
+          <a class="btn btn-primary" href="tel:07769993952">Call 07769 993952</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 MKI Plumbing Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+<script>
+const revealElements = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.16
+});
+
+revealElements.forEach((element) => revealObserver.observe(element));
+
+let index = 0;
+function moveSlide(direction) {
+  const track = document.getElementById('reviewsTrack');
+  const cards = document.querySelectorAll('.review-card');
+  const visible = window.innerWidth < 620 ? 1 : window.innerWidth < 900 ? 2 : 3;
+  const maxIndex = cards.length - visible;
+
+  index += direction;
+
+  // LOOP LOGIC 🔁
+  if (index < 0) index = maxIndex;
+  if (index > maxIndex) index = 0;
+
+  const cardWidth = cards[0].offsetWidth + 22;
+  track.style.transform = `translateX(-${index * cardWidth}px)`;
+}
+</script>
+</body>
+</html>
